@@ -10,6 +10,16 @@ module.exports = {
     path: path.resolve(__dirname, "dist"),
     filename: "[name].[contenthash].js",
   },
+  devServer: {
+    static: {
+      directory: path.resolve(__dirname, "dist"),
+    },
+    port: 3000,
+    open: true, // Open the browser after server had been started
+    hot: true, // Enable Hot Module Replacement
+    compress: true, // Enable gzip compression
+    historyApiFallback: true, // Serve index.html for all 404 routes (useful for SPAs)
+  },
   module: {
     rules: [
       {
